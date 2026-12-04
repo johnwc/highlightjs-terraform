@@ -1,0 +1,28 @@
+<span class="hljs-attr">x</span> = <span class="hljs-variable">var.enabled</span> ?
+  <span class="hljs-variable">yes_value</span> :
+  <span class="hljs-variable">no_value</span>
+<span class="hljs-attr">inside_object</span> = {
+  <span class="hljs-attr">mode</span> = <span class="hljs-variable">var.enabled</span> ?
+    <span class="hljs-variable">yes_value</span> :
+    <span class="hljs-variable">no_value</span>
+  <span class="hljs-attr">other</span>: <span class="hljs-string">&quot;acme&quot;</span>
+}
+<span class="hljs-attr">inside_call</span> = <span class="hljs-built_in">coalesce</span>(
+  <span class="hljs-variable">var.enabled</span> ?
+  <span class="hljs-variable">yes_value</span> :
+  <span class="hljs-variable">no_value</span>,
+  <span class="hljs-string">&quot;example&quot;</span>,
+)
+<span class="hljs-attr">call_in_object</span> = {
+  <span class="hljs-attr">name</span> = <span class="hljs-built_in">upper</span>(
+    <span class="hljs-variable">var.enabled</span> ?
+    <span class="hljs-variable">first_name</span> :
+    <span class="hljs-variable">last_name</span>
+  )
+  <span class="hljs-attr">size</span>: <span class="hljs-number">2</span>
+}
+<span class="hljs-attr">nested</span> = {
+  <span class="hljs-attr">pick</span> = <span class="hljs-variable">var.a</span> ? (<span class="hljs-variable">var.b</span> ? <span class="hljs-variable">left</span> : <span class="hljs-variable">right</span>) : <span class="hljs-variable">fallback</span>
+  <span class="hljs-attr">list</span> = <span class="hljs-variable">var.a</span> ? [<span class="hljs-variable">one</span>, <span class="hljs-variable">two</span>] : []
+  <span class="hljs-attr">inner</span> = <span class="hljs-variable">var.a</span> ? { <span class="hljs-attr">k</span>: <span class="hljs-number">1</span> } : {}
+}

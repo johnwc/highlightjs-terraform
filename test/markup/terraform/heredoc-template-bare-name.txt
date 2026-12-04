@@ -1,0 +1,9 @@
+tpl = <<-EOT
+  %{ for item in var.items ~}
+  item
+  ${
+    item
+  }
+  %{ endfor ~}
+  EOT
+after = "acme"

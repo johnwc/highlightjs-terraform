@@ -1,0 +1,12 @@
+<span class="hljs-attr">broken</span> = <span class="hljs-string">&quot;no closing quote</span>
+<span class="hljs-attr">after</span>  = <span class="hljs-string">&quot;fine&quot;</span>
+<span class="hljs-attr">doc</span> = <span class="hljs-string">&lt;&lt;EOT
+  EOTX
+  word
+EOT</span>
+<span class="hljs-attr">choice</span> = <span class="hljs-variable">var.on</span> ? <span class="hljs-variable">local.a</span> : <span class="hljs-variable">local.b</span>
+<span class="hljs-attr">multi</span> = (
+  <span class="hljs-variable">var.on</span>
+  ? <span class="hljs-string">&quot;yes&quot;</span>
+  : <span class="hljs-string">&quot;no&quot;</span>
+)

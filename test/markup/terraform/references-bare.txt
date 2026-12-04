@@ -1,0 +1,46 @@
+variable "settings" {
+  type = object({ a = string, b = list(number), c = map(bool), d = set(any), e = tuple([string]), f = optional(string) })
+}
+
+resource acme_thing example {
+  names   = [for k, v in var.items : v.name]
+  by_id   = {for t in acme_thing.all : t.id => t}
+  upper   = [for s in var.list : upper(s)]
+  keyed   = {for k, v in var.items : k => v if v != null}
+  args    = concat(first, second...)
+  list    = [one, two]
+  object  = { key = value, other: thing, "quoted" = item }
+  picked  = enabled ? left : right
+  index   = items[i]
+  each_at = items[each.key]
+  text    = "prefix ${name} %{ for x in y }${x}%{ endfor } done"
+  branch  = "%{ if on }yes%{ else }no%{ endif }"
+  doc     = <<EOF
+plain words ${word} here
+EOF
+  call    = upper(x)
+  ns      = provider::acme::fn(x)
+  flags   = [true, false, null]
+  number  = 1e5
+  dashed  = x-y
+  # words in a comment
+  dynamic "rule" {
+    for_each = var.rules
+    iterator = item
+    content {
+      port = item.value
+    }
+  }
+  lifecycle {
+    ignore_changes = [tags, name]
+  }
+}
+
+resource "acme_thing" "other" {
+  lifecycle {
+    ignore_changes = all
+  }
+  value = cond ? "a" : <<-EOT
+    text
+  EOT
+}

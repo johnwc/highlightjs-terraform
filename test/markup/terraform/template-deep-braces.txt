@@ -1,0 +1,8 @@
+d3 = "${ {{{ a }}} b "c" }"
+d4 = "${ {{{{ a }}}} b "c" }"
+d5 = "${ {{{{{ a }}}}} b "c" }"
+d6 = "${ {{{{{{ a }}}}}} b "c" }"
+after = "acme"
+resource "acme_thing" "example" {
+  name = "example"
+}

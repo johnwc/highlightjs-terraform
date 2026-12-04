@@ -1,0 +1,11 @@
+<span class="hljs-attr">version</span> = 1.2.3
+<span class="hljs-attr">half</span>    = .5
+<span class="hljs-attr">trail</span>   = 5.
+<span class="hljs-attr">ints</span>    = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]
+<span class="hljs-attr">diff</span>    = <span class="hljs-variable">x-1</span>
+<span class="hljs-attr">first</span>   = <span class="hljs-variable">a</span>[<span class="hljs-number">0</span>]
+<span class="hljs-attr">slice</span>   = <span class="hljs-number">1</span>:<span class="hljs-number">2</span>
+<span class="hljs-attr">next</span>    = <span class="hljs-variable">count.index</span>+<span class="hljs-number">1</span>
+<span class="hljs-attr">exp</span>     = <span class="hljs-number">1E+3</span>
+<span class="hljs-attr">neg_exp</span> = <span class="hljs-number">1.5e-3</span>
+<span class="hljs-attr">semver</span>  = <span class="hljs-string">&quot;1.2.3&quot;</span>

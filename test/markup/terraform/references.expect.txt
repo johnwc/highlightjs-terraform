@@ -1,0 +1,12 @@
+<span class="hljs-attr">a</span> = <span class="hljs-variable">var.region</span>
+<span class="hljs-attr">b</span> = <span class="hljs-variable">local.name</span>
+<span class="hljs-attr">c</span> = <span class="hljs-variable">module.network.vpc_id</span>
+<span class="hljs-attr">d</span> = <span class="hljs-variable">data.aws_ami.ubuntu.id</span>
+<span class="hljs-attr">e</span> = <span class="hljs-variable">each.key</span>
+<span class="hljs-attr">f</span> = <span class="hljs-variable">each.value.name</span>
+<span class="hljs-attr">g</span> = <span class="hljs-variable">count.index</span>
+<span class="hljs-attr">h</span> = <span class="hljs-variable">self.private_ip</span>
+<span class="hljs-attr">i</span> = <span class="hljs-variable">path.module</span>
+<span class="hljs-attr">j</span> = <span class="hljs-variable">path.root</span>
+<span class="hljs-attr">k</span> = <span class="hljs-variable">terraform.workspace</span>
+<span class="hljs-attr">l</span> = <span class="hljs-variable">aws_instance.web.id</span>

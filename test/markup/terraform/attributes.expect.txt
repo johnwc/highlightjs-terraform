@@ -1,0 +1,9 @@
+<span class="hljs-attr">name</span>          = <span class="hljs-string">&quot;acme&quot;</span>
+<span class="hljs-attr">instance-type</span> = <span class="hljs-string">&quot;t3.micro&quot;</span>
+<span class="hljs-attr">enabled</span>       = <span class="hljs-variable">var.count</span> &gt;= <span class="hljs-number">1</span>
+<span class="hljs-attr">same</span>          = <span class="hljs-variable">var.a</span> == <span class="hljs-variable">var.b</span>
+<span class="hljs-attr">tags</span> = { <span class="hljs-attr">Team</span> = <span class="hljs-string">&quot;platform&quot;</span>, <span class="hljs-attr">Owner</span> = <span class="hljs-string">&quot;example&quot;</span> }
+<span class="hljs-attr">settings</span> = {
+  <span class="hljs-attr">retries</span>: <span class="hljs-number">3</span>
+  <span class="hljs-attr">&quot;quoted&quot;</span> = <span class="hljs-literal">true</span>
+}

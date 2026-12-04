@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "ES2020",
+    "moduleResolution": "bundler",
+    "lib": ["ES2018"],
+    "types": [],
+    "strict": true,
+    "declaration": true,
+    "removeComments": false,
+    "newLine": "lf",
+    "skipLibCheck": true,
+    "outDir": "build",
+    "rootDir": "src"
+  },
+  "files": ["src/terraform.ts"]
+}

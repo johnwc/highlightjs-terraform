@@ -1,0 +1,9 @@
+module   = "x"
+data     = 1
+resource = true
+variable = null
+kind     = resource
+inputs = {
+  module = "example"
+  output: "acme"
+}

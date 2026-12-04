@@ -1,0 +1,30 @@
+<span class="hljs-keyword">terraform</span> {
+  <span class="hljs-keyword">backend</span> <span class="hljs-string">&quot;s3&quot;</span> {
+    <span class="hljs-attr">bucket</span> = <span class="hljs-string">&quot;acme-state&quot;</span>
+  }
+  <span class="hljs-keyword">required_providers</span> {
+    <span class="hljs-attr">aws</span> = {
+      <span class="hljs-attr">source</span> = <span class="hljs-string">&quot;hashicorp/aws&quot;</span>
+    }
+  }
+}
+
+<span class="hljs-keyword">resource</span> <span class="hljs-string">&quot;aws_security_group&quot;</span> <span class="hljs-string">&quot;web&quot;</span> {
+  <span class="hljs-keyword">lifecycle</span> {
+    <span class="hljs-attr">create_before_destroy</span> = <span class="hljs-literal">true</span>
+    <span class="hljs-attr">ignore_changes</span>        = [<span class="hljs-variable">tags</span>]
+  }
+
+  <span class="hljs-keyword">dynamic</span> <span class="hljs-string">&quot;ingress&quot;</span> {
+    <span class="hljs-attr">for_each</span> = <span class="hljs-variable">var.ports</span>
+    <span class="hljs-keyword">content</span> {
+      <span class="hljs-attr">from_port</span> = <span class="hljs-variable">ingress.value</span>
+    }
+  }
+
+  <span class="hljs-keyword">provisioner</span> <span class="hljs-string">&quot;local-exec&quot;</span> {
+    <span class="hljs-attr">command</span> = <span class="hljs-string">&quot;echo done&quot;</span>
+  }
+
+  <span class="hljs-keyword">timeouts</span> { <span class="hljs-attr">create</span> = <span class="hljs-string">&quot;10m&quot;</span> }
+}

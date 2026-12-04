@@ -1,0 +1,8 @@
+<span class="hljs-attr">url</span>     = <span class="hljs-string">&quot;https://example.com/path&quot;</span>
+<span class="hljs-attr">glob</span>    = <span class="hljs-string">&quot;files/*.txt&quot;</span>
+<span class="hljs-attr">pattern</span> = <span class="hljs-string">&quot;a/* not a comment */b&quot;</span>
+<span class="hljs-attr">after</span>   = <span class="hljs-number">1</span>
+<span class="hljs-attr">script</span>  = <span class="hljs-string">&lt;&lt;EOT
+echo &quot;<span class="hljs-char escape_">$${</span>HOME}&quot;
+echo &quot;<span class="hljs-char escape_">%%{</span> not a directive }&quot;
+EOT</span>

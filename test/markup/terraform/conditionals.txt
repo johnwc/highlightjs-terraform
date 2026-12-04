@@ -1,0 +1,28 @@
+x = var.enabled ?
+  yes_value :
+  no_value
+inside_object = {
+  mode = var.enabled ?
+    yes_value :
+    no_value
+  other: "acme"
+}
+inside_call = coalesce(
+  var.enabled ?
+  yes_value :
+  no_value,
+  "example",
+)
+call_in_object = {
+  name = upper(
+    var.enabled ?
+    first_name :
+    last_name
+  )
+  size: 2
+}
+nested = {
+  pick = var.a ? (var.b ? left : right) : fallback
+  list = var.a ? [one, two] : []
+  inner = var.a ? { k: 1 } : {}
+}

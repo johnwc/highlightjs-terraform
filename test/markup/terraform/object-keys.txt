@@ -1,0 +1,20 @@
+settings = {
+  name: "acme"
+  size: 2
+  nested: {
+    tier: "example"
+  }
+}
+inline = { k = 1, j: 2 }
+list = [
+  {
+    name: "a"
+  },
+  { name: "b", size: 3 },
+]
+by_name = {
+  for k, v in local.items :
+  k => v
+}
+grouped = { for name, item in items : name => item... }
+label: "not inside an object"

@@ -1,0 +1,18 @@
+user_data = <<EOF
+#!/bin/bash
+echo "Hello from ${var.name}"
+echo "$${HOME} stays literal"
+EOF
+
+policy = <<-POLICY
+  {
+    "Effect": "Allow",
+    "Resource": "${aws_s3_bucket.assets.arn}"
+  }
+  POLICY
+
+script = <<-END_OF_SCRIPT
+  %{ for name in var.names ~}
+  echo ${name}
+  %{ endfor ~}
+  END_OF_SCRIPT

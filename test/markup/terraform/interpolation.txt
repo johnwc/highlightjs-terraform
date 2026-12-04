@@ -1,0 +1,5 @@
+name   = "acme-${var.env}"
+nested = "${lookup(var.names, "web", "default")}"
+deeper = "${upper("prefix-${local.suffix}")}"
+object = "${jsonencode({ name = "acme", size = 2 })}"
+strip  = "${~ var.value ~}"

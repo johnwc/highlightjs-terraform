@@ -1,0 +1,3 @@
+greeting = "Hello, %{ if var.name != "" }${var.name}%{ else }friend%{ endif }!"
+list     = "%{ for ip in var.ips }server ${ip}\n%{ endfor }"
+trimmed  = "%{~ if true ~}yes%{~ endif ~}"

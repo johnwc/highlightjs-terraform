@@ -1,0 +1,68 @@
+# Web tier for the acme example project.
+terraform {
+  required_version = ">= 1.6.0"
+
+  backend "s3" {
+    bucket = "acme-terraform-state"
+    key    = "web/terraform.tfstate"
+    region = "eu-west-1"
+  }
+}
+
+variable "environment" {
+  type        = string
+  description = "Deployment environment name."
+  default     = "dev"
+
+  validation {
+    condition     = contains(["dev", "prod"], var.environment)
+    error_message = "Use dev or prod."
+  }
+}
+
+variable "instances" {
+  type = map(object({
+    size = string
+    disk = optional(number, 20)
+  }))
+}
+
+locals {
+  prefix = "acme-${var.environment}"
+  common_tags = {
+    Project     = "example"
+    Environment = var.environment
+  }
+}
+
+data "aws_ami" "base" {
+  most_recent = true
+  owners      = ["123456789012"]
+}
+
+resource "aws_instance" "web" {
+  for_each      = var.instances
+  ami           = data.aws_ami.base.id
+  instance_type = each.value.size
+
+  root_block_device {
+    volume_size = each.value.disk
+  }
+
+  user_data = <<-EOT
+    #!/bin/bash
+    echo "Starting ${each.key} in ${terraform.workspace}"
+  EOT
+
+  tags = merge(local.common_tags, {
+    Name = "${local.prefix}-${each.key}"
+  })
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
+output "web_ips" {
+  value = { for name, vm in aws_instance.web : name => vm.private_ip }
+}

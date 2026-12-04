@@ -1,0 +1,12 @@
+broken = "no closing quote
+after  = "fine"
+doc = <<EOT
+  EOTX
+  word
+EOT
+choice = var.on ? local.a : local.b
+multi = (
+  var.on
+  ? "yes"
+  : "no"
+)

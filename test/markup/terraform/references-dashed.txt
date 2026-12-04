@@ -1,0 +1,4 @@
+a = var.a-b
+b = local.x-y
+c = module.acme-net.id
+d = data.acme_thing.example-one.id

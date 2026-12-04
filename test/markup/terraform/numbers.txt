@@ -1,0 +1,6 @@
+count    = 3
+ratio    = 0.75
+big      = 1e6
+small    = 2.5E-3
+positive = 1e+10
+name     = "instance2"

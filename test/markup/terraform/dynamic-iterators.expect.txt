@@ -1,0 +1,19 @@
+<span class="hljs-keyword">resource</span> <span class="hljs-string">&quot;acme_thing&quot;</span> <span class="hljs-string">&quot;example&quot;</span> {
+  <span class="hljs-keyword">dynamic</span> <span class="hljs-string">&quot;rule&quot;</span> {
+    <span class="hljs-attr">for_each</span> = <span class="hljs-variable">var.rules</span>
+    <span class="hljs-keyword">content</span> {
+      <span class="hljs-attr">port</span> = <span class="hljs-variable">rule.value.port</span>
+      <span class="hljs-attr">name</span> = <span class="hljs-variable">rule.key</span>
+    }
+  }
+
+  <span class="hljs-keyword">dynamic</span> <span class="hljs-string">&quot;setting&quot;</span> {
+    <span class="hljs-attr">for_each</span> = <span class="hljs-variable">var.settings</span>
+    <span class="hljs-attr">iterator</span> = <span class="hljs-variable">item</span>
+    <span class="hljs-keyword">content</span> {
+      <span class="hljs-attr">name</span>  = <span class="hljs-variable">item.value.name</span>
+      <span class="hljs-attr">value</span> = <span class="hljs-variable">item.value</span>[<span class="hljs-string">&quot;value&quot;</span>]
+      <span class="hljs-attr">index</span> = <span class="hljs-variable">item.key</span>
+    }
+  }
+}

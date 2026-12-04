@@ -1,0 +1,5 @@
+<span class="hljs-attr">plain</span>   = <span class="hljs-string">&quot;hello&quot;</span>
+<span class="hljs-attr">escapes</span> = <span class="hljs-string">&quot;line<span class="hljs-char escape_">\n</span>next<span class="hljs-char escape_">\t</span>tab <span class="hljs-char escape_">\&quot;</span>quoted<span class="hljs-char escape_">\&quot;</span> back<span class="hljs-char escape_">\\</span>slash <span class="hljs-char escape_">\u00e9</span>&quot;</span>
+<span class="hljs-attr">dollar</span>  = <span class="hljs-string">&quot;literal <span class="hljs-char escape_">$${</span>not_interpolated}&quot;</span>
+<span class="hljs-attr">percent</span> = <span class="hljs-string">&quot;literal <span class="hljs-char escape_">%%{</span>not_a_directive}&quot;</span>
+<span class="hljs-attr">empty</span>   = <span class="hljs-string">&quot;&quot;</span>

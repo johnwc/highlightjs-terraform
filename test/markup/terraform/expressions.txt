@@ -1,0 +1,6 @@
+upper_names = [for s in var.names : upper(s) if s != ""]
+by_name     = { for k, v in var.items : k => v.id }
+all_ids     = aws_instance.web[*].id
+legacy_ids  = aws_instance.web.*.id
+size        = var.large ? 8 : 2
+args        = concat(local.base, var.extra...)

@@ -1,0 +1,28 @@
+<span class="hljs-keyword">resource</span> acme_thing example {
+  <span class="hljs-keyword">lifecycle</span> {
+    <span class="hljs-attr">prevent_destroy</span> = <span class="hljs-literal">true</span>
+  }
+  <span class="hljs-keyword">dynamic</span> setting {
+    <span class="hljs-attr">for_each</span> = <span class="hljs-variable">var.settings</span>
+    <span class="hljs-keyword">content</span> {
+      <span class="hljs-attr">name</span> = <span class="hljs-variable">setting.value</span>
+    }
+  }
+}
+
+<span class="hljs-keyword">provider</span> acme {
+  <span class="hljs-attr">region</span> = <span class="hljs-string">&quot;example-1&quot;</span>
+}
+
+<span class="hljs-keyword">module</span> example <span class="hljs-string">&quot;mixed&quot;</span> {
+  <span class="hljs-attr">source</span> = <span class="hljs-string">&quot;./acme&quot;</span>
+}
+
+<span class="hljs-attr">a</span> = b {
+}
+<span class="hljs-attr">x</span> = <span class="hljs-variable">cond</span> ? <span class="hljs-variable">y</span> : <span class="hljs-variable">z</span>
+<span class="hljs-variable">foo</span> <span class="hljs-variable">bar</span>
+<span class="hljs-built_in">foo</span>(<span class="hljs-variable">bar</span>) {
+}
+<span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> c {
+}

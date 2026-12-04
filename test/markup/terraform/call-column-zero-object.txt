@@ -1,0 +1,7 @@
+x = merge(
+{
+a = 1
+},
+local.b
+)
+y = 2

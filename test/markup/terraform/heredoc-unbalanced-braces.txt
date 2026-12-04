@@ -1,0 +1,16 @@
+doc = <<EOT
+${ {{{{ a }}
+  b = 1
+EOT
+after = "acme"
+resource "acme_thing" "example" {
+  name = "example"
+EOT
+}
+script = <<-END
+  %{ if {{ a } }
+  name
+  END
+output "example" {
+  value = "acme"
+}

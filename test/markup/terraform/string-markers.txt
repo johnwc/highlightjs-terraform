@@ -1,0 +1,8 @@
+url     = "https://example.com/path"
+glob    = "files/*.txt"
+pattern = "a/* not a comment */b"
+after   = 1
+script  = <<EOT
+echo "$${HOME}"
+echo "%%{ not a directive }"
+EOT

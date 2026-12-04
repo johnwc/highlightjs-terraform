@@ -1,0 +1,19 @@
+resource "acme_thing" "example" {
+  dynamic "rule" {
+    for_each = var.rules
+    content {
+      port = rule.value.port
+      name = rule.key
+    }
+  }
+
+  dynamic "setting" {
+    for_each = var.settings
+    iterator = item
+    content {
+      name  = item.value.name
+      value = item.value["value"]
+      index = item.key
+    }
+  }
+}

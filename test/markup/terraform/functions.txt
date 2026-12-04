@@ -1,0 +1,5 @@
+joined  = join(",", var.names)
+subnet  = cidrsubnet(var.cidr, 8, count.index)
+merged  = merge(local.tags, { Name = "acme" })
+encoded = base64encode(file("${path.module}/init.sh"))
+parsed  = provider::acme::parse_arn(var.arn)

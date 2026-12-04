@@ -1,0 +1,10 @@
+x = "${ {{{{ a }}"
+y = 1
+resource "acme_thing" "example" {
+  name = "${ {{ a }"
+  size = 2
+  network "acme" {
+    zone = "a"
+  }
+}
+z = "after"

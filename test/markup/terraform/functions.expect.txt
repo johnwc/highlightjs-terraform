@@ -1,0 +1,5 @@
+<span class="hljs-attr">joined</span>  = <span class="hljs-built_in">join</span>(<span class="hljs-string">&quot;,&quot;</span>, <span class="hljs-variable">var.names</span>)
+<span class="hljs-attr">subnet</span>  = <span class="hljs-built_in">cidrsubnet</span>(<span class="hljs-variable">var.cidr</span>, <span class="hljs-number">8</span>, <span class="hljs-variable">count.index</span>)
+<span class="hljs-attr">merged</span>  = <span class="hljs-built_in">merge</span>(<span class="hljs-variable">local.tags</span>, { <span class="hljs-attr">Name</span> = <span class="hljs-string">&quot;acme&quot;</span> })
+<span class="hljs-attr">encoded</span> = <span class="hljs-built_in">base64encode</span>(<span class="hljs-built_in">file</span>(<span class="hljs-string">&quot;<span class="hljs-subst">${<span class="hljs-variable">path.module</span>}</span>/init.sh&quot;</span>))
+<span class="hljs-attr">parsed</span>  = <span class="hljs-built_in">provider::acme::parse_arn</span>(<span class="hljs-variable">var.arn</span>)
