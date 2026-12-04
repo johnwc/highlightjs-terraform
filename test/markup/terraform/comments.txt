@@ -1,0 +1,6 @@
+# A hash comment
+// A double slash comment
+/* A block comment
+   over two lines */
+name = "acme" # trailing comment
+url  = "https://example.com/#anchor" // not a comment inside the string

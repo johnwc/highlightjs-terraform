@@ -1,0 +1,10 @@
+resource "acme_thing" "example" {
+  ami        = acme_image.base.id
+  first      = acme_image.base[0].id
+  by_key     = acme_image.base["a"].id
+  all        = acme_image.base[*].id
+  each_name  = acme_image.base[each.key].name
+  provider   = acme.west
+  depends_on = [acme_image.base, module.network]
+  pair       = [acme_image.base.id, acme-thing.example-one.arn]
+}

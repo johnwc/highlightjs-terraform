@@ -1,0 +1,4 @@
+<span class="hljs-attr">a</span> = <span class="hljs-variable">var.a-b</span>
+<span class="hljs-attr">b</span> = <span class="hljs-variable">local.x-y</span>
+<span class="hljs-attr">c</span> = <span class="hljs-variable">module.acme-net.id</span>
+<span class="hljs-attr">d</span> = <span class="hljs-variable">data.acme_thing.example-one.id</span>

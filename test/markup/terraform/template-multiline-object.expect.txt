@@ -1,0 +1,21 @@
+<span class="hljs-attr">policy</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${<span class="hljs-built_in">jsonencode</span>({
+  <span class="hljs-attr">a</span> = <span class="hljs-number">1</span>
+  <span class="hljs-attr">b</span> = { <span class="hljs-attr">c</span> = <span class="hljs-number">2</span> }
+  <span class="hljs-attr">d</span> = [
+    <span class="hljs-string">&quot;x&quot;</span>,
+    <span class="hljs-literal">true</span>
+  ]
+})}</span>&quot;</span>
+<span class="hljs-attr">doc</span> = <span class="hljs-string">&lt;&lt;EOT
+<span class="hljs-subst">${<span class="hljs-built_in">jsonencode</span>({
+  <span class="hljs-attr">a</span> = <span class="hljs-number">1</span>
+  <span class="hljs-attr">b</span> = { <span class="hljs-attr">c</span> = <span class="hljs-number">2</span> }
+  <span class="hljs-attr">d</span> = [
+    <span class="hljs-string">&quot;x&quot;</span>,
+    <span class="hljs-literal">true</span>
+  ]
+})}</span>
+EOT</span>
+<span class="hljs-keyword">resource</span> <span class="hljs-string">&quot;acme_thing&quot;</span> <span class="hljs-string">&quot;example&quot;</span> {
+  <span class="hljs-attr">name</span> = <span class="hljs-string">&quot;example&quot;</span>
+}

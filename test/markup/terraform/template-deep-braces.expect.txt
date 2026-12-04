@@ -1,0 +1,8 @@
+<span class="hljs-attr">d3</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${ {{{ <span class="hljs-variable">a</span> }}} <span class="hljs-variable">b</span> <span class="hljs-string">&quot;c&quot;</span> }</span>&quot;</span>
+<span class="hljs-attr">d4</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${ {{{{ <span class="hljs-variable">a</span> }}}} <span class="hljs-variable">b</span> <span class="hljs-string">&quot;c&quot;</span> }</span>&quot;</span>
+<span class="hljs-attr">d5</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${ {{{{{ <span class="hljs-variable">a</span> }}}}} <span class="hljs-variable">b</span> <span class="hljs-string">&quot;c&quot;</span> }</span>&quot;</span>
+<span class="hljs-attr">d6</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${ {{{{{{ <span class="hljs-variable">a</span> }}}}}} <span class="hljs-variable">b</span> <span class="hljs-string">&quot;c&quot;</span> }</span>&quot;</span>
+<span class="hljs-attr">after</span> = <span class="hljs-string">&quot;acme&quot;</span>
+<span class="hljs-keyword">resource</span> <span class="hljs-string">&quot;acme_thing&quot;</span> <span class="hljs-string">&quot;example&quot;</span> {
+  <span class="hljs-attr">name</span> = <span class="hljs-string">&quot;example&quot;</span>
+}

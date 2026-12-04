@@ -1,0 +1,12 @@
+a = var.region
+b = local.name
+c = module.network.vpc_id
+d = data.aws_ami.ubuntu.id
+e = each.key
+f = each.value.name
+g = count.index
+h = self.private_ip
+i = path.module
+j = path.root
+k = terraform.workspace
+l = aws_instance.web.id

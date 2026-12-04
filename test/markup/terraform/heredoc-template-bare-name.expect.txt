@@ -1,0 +1,9 @@
+<span class="hljs-attr">tpl</span> = <span class="hljs-string">&lt;&lt;-EOT
+  <span class="hljs-subst">%{ <span class="hljs-keyword">for</span> <span class="hljs-variable">item</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">var.items</span> ~}</span>
+  item
+  <span class="hljs-subst">${
+    <span class="hljs-variable">item</span>
+  }</span>
+  <span class="hljs-subst">%{ <span class="hljs-keyword">endfor</span> ~}</span>
+  EOT</span>
+<span class="hljs-attr">after</span> = <span class="hljs-string">&quot;acme&quot;</span>

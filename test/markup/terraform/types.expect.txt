@@ -1,0 +1,13 @@
+<span class="hljs-keyword">variable</span> <span class="hljs-string">&quot;settings&quot;</span> {
+  <span class="hljs-attr">type</span> = <span class="hljs-type">object</span>({
+    <span class="hljs-attr">name</span>    = <span class="hljs-type">string</span>
+    <span class="hljs-attr">size</span>    = <span class="hljs-type">number</span>
+    <span class="hljs-attr">enabled</span> = <span class="hljs-type">bool</span>
+    <span class="hljs-attr">extra</span>   = <span class="hljs-type">any</span>
+    <span class="hljs-attr">zones</span>   = <span class="hljs-type">list</span>(<span class="hljs-type">string</span>)
+    <span class="hljs-attr">ports</span>   = <span class="hljs-type">set</span>(<span class="hljs-type">number</span>)
+    <span class="hljs-attr">labels</span>  = <span class="hljs-type">map</span>(<span class="hljs-type">string</span>)
+    <span class="hljs-attr">pair</span>    = <span class="hljs-type">tuple</span>([<span class="hljs-type">string</span>, <span class="hljs-type">number</span>])
+    <span class="hljs-attr">note</span>    = <span class="hljs-type">optional</span>(<span class="hljs-type">string</span>, <span class="hljs-string">&quot;none&quot;</span>)
+  })
+}

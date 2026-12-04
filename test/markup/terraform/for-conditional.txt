@@ -1,0 +1,10 @@
+a = {for k in c ? x : y : k => k}
+b = [for k in c ? x : y : upper(k)]
+c = {for k, v in c ? x : y : k => v if v != ""}
+d = [for k in c ? x : y : k if k != "acme"]
+e = {for k in c ? [for i in d ? x : y : i] : z : k => k}
+f = [for k in (c ? x : y) : k]
+g = {
+  for k in var.enabled ? var.example : var.fallback :
+  k => upper(k)
+}

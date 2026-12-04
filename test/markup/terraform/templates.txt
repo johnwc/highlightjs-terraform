@@ -1,0 +1,17 @@
+comment = "${ { a = 1 # note
+} }"
+multi = "${
+  var.name
+}"
+broken = "${foo
+b = 2
+c = 3
+resource "acme_thing" "example" {
+  label = "%{ if var.on
+  size = 1
+}
+doc = <<EOT
+${
+  var.name
+}
+EOT

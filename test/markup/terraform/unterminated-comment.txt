@@ -1,0 +1,4 @@
+name = "acme"
+/* this comment
+never ends
+size = 2

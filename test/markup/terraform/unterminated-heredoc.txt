@@ -1,0 +1,4 @@
+name = "acme"
+doc = <<EOT
+hello ${var.name}
+size = 2

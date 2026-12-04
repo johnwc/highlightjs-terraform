@@ -1,0 +1,9 @@
+name          = "acme"
+instance-type = "t3.micro"
+enabled       = var.count >= 1
+same          = var.a == var.b
+tags = { Team = "platform", Owner = "example" }
+settings = {
+  retries: 3
+  "quoted" = true
+}

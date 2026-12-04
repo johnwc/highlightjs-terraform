@@ -1,0 +1,7 @@
+<span class="hljs-attr">x</span> = <span class="hljs-built_in">merge</span>(
+{
+<span class="hljs-attr">a</span> = <span class="hljs-number">1</span>
+},
+<span class="hljs-variable">local.b</span>
+)
+<span class="hljs-attr">y</span> = <span class="hljs-number">2</span>

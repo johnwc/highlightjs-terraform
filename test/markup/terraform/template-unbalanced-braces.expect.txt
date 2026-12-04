@@ -1,0 +1,10 @@
+<span class="hljs-attr">x</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${ {{{{ <span class="hljs-variable">a</span> }}<span class="hljs-string">&quot;</span>
+<span class="hljs-attr">y</span> = <span class="hljs-number">1</span>
+</span></span><span class="hljs-keyword">resource</span> <span class="hljs-string">&quot;acme_thing&quot;</span> <span class="hljs-string">&quot;example&quot;</span> {
+  <span class="hljs-attr">name</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${ {{ <span class="hljs-variable">a</span> }<span class="hljs-string">&quot;</span>
+  <span class="hljs-attr">size</span> = <span class="hljs-number">2</span>
+</span></span>  <span class="hljs-keyword">network</span> <span class="hljs-string">&quot;acme&quot;</span> {
+    <span class="hljs-attr">zone</span> = <span class="hljs-string">&quot;a&quot;</span>
+  }
+}
+<span class="hljs-attr">z</span> = <span class="hljs-string">&quot;after&quot;</span>

@@ -1,0 +1,47 @@
+x = merge(
+  local.a,
+  name other {
+  }
+)
+x = [
+  name other {
+  }
+]
+x = (
+  a b {
+  }
+)
+x = c ?
+  a other {
+  } : b
+x = [for k in c :
+  k other {
+  }
+]
+resource "acme_thing" "example" {
+  tags = merge(
+    local.tags,
+    { Name = "example" },
+  )
+  lifecycle {
+    ignore_changes = [tags]
+  }
+  dynamic "setting" {
+    for_each = [for s in var.settings : s if s.enabled]
+    content {
+      name = setting.value.name
+      options {
+        mode = var.on ? "a" : "b"
+      }
+    }
+  }
+}
+broken = merge(
+  local.a,
+resource "acme_thing" "other" {
+  list = [
+    "a",
+  network "acme" {
+    zone = c ? "a"
+  }
+}

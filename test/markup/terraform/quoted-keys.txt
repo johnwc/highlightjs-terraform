@@ -1,0 +1,20 @@
+resource "acme_thing" "example" {
+  tags = {
+    "quoted-key" = "a"
+    "colon-key": "b"
+    plain_key    = "c"
+    (var.key)    = "d"
+    "${var.prefix}-key" = 1
+    "escaped \"key\"" = 2
+    "nested" = {
+      "inner": { "deep" = "value" }
+    }
+  }
+  inline = { "a" = "b", "c": "d" }
+  same   = { "x" = "y" == "z" ? "p" : "q" }
+  pick   = { k = var.on ? "left" : "right" }
+  by_key = { for k, v in var.items : "${k}-x" => v.id }
+  lookup = { for k, v in var.items : k => "v" if k == "a" }
+  values = ["a", "b"]
+  check  = "a" == var.b
+}

@@ -1,0 +1,21 @@
+policy = "${jsonencode({
+  a = 1
+  b = { c = 2 }
+  d = [
+    "x",
+    true
+  ]
+})}"
+doc = <<EOT
+${jsonencode({
+  a = 1
+  b = { c = 2 }
+  d = [
+    "x",
+    true
+  ]
+})}
+EOT
+resource "acme_thing" "example" {
+  name = "example"
+}

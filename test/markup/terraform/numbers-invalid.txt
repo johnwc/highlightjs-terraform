@@ -1,0 +1,11 @@
+version = 1.2.3
+half    = .5
+trail   = 5.
+ints    = [1,2]
+diff    = x-1
+first   = a[0]
+slice   = 1:2
+next    = count.index+1
+exp     = 1E+3
+neg_exp = 1.5e-3
+semver  = "1.2.3"

@@ -1,0 +1,5 @@
+plain   = "hello"
+escapes = "line\nnext\ttab \"quoted\" back\\slash \u00e9"
+dollar  = "literal $${not_interpolated}"
+percent = "literal %%{not_a_directive}"
+empty   = ""

@@ -1,0 +1,28 @@
+resource acme_thing example {
+  lifecycle {
+    prevent_destroy = true
+  }
+  dynamic setting {
+    for_each = var.settings
+    content {
+      name = setting.value
+    }
+  }
+}
+
+provider acme {
+  region = "example-1"
+}
+
+module example "mixed" {
+  source = "./acme"
+}
+
+a = b {
+}
+x = cond ? y : z
+foo bar
+foo(bar) {
+}
+for k in c {
+}

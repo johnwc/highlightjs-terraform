@@ -1,0 +1,18 @@
+<span class="hljs-attr">user_data</span> = <span class="hljs-string">&lt;&lt;EOF
+#!/bin/bash
+echo &quot;Hello from <span class="hljs-subst">${<span class="hljs-variable">var.name</span>}</span>&quot;
+echo &quot;<span class="hljs-char escape_">$${</span>HOME} stays literal&quot;
+EOF</span>
+
+<span class="hljs-attr">policy</span> = <span class="hljs-string">&lt;&lt;-POLICY
+  {
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Resource&quot;: &quot;<span class="hljs-subst">${<span class="hljs-variable">aws_s3_bucket.assets.arn</span>}</span>&quot;
+  }
+  POLICY</span>
+
+<span class="hljs-attr">script</span> = <span class="hljs-string">&lt;&lt;-END_OF_SCRIPT
+  <span class="hljs-subst">%{ <span class="hljs-keyword">for</span> <span class="hljs-variable">name</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">var.names</span> ~}</span>
+  echo <span class="hljs-subst">${<span class="hljs-variable">name</span>}</span>
+  <span class="hljs-subst">%{ <span class="hljs-keyword">endfor</span> ~}</span>
+  END_OF_SCRIPT</span>

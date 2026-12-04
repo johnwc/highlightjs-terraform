@@ -1,0 +1,17 @@
+<span class="hljs-attr">doc</span> = <span class="hljs-string">&lt;&lt;EOT
+<span class="hljs-subst">${ {{{{ <span class="hljs-variable">a</span> }}
+  <span class="hljs-attr">b</span> = <span class="hljs-number">1</span>
+<span class="hljs-variable">EOT</span>
+<span class="hljs-attr">after</span> = <span class="hljs-string">&quot;acme&quot;</span>
+</span>resource &quot;acme_thing&quot; &quot;example&quot; {
+  name = &quot;example&quot;
+EOT</span>
+}
+<span class="hljs-attr">script</span> = <span class="hljs-string">&lt;&lt;-END
+  <span class="hljs-subst">%{ <span class="hljs-keyword">if</span> {{ <span class="hljs-variable">a</span> } }
+  <span class="hljs-variable">name</span>
+  <span class="hljs-variable">END</span>
+</span>output &quot;example&quot; {
+  value = &quot;acme&quot;
+}
+</span>

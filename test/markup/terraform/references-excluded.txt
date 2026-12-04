@@ -1,0 +1,27 @@
+variable "settings" {
+  type = object({ a = string, b = list(string), c = map(number) })
+}
+
+resource "acme_thing" "example" {
+  name    = upper(x)
+  parsed  = provider::acme::parse(x)
+  call    = acme.fn(x)
+  enabled = true
+  other   = false
+  empty   = null
+  tags    = { owner = "example" }
+  items   = [for k, v in var.items : k]
+  pairs   = { for k, v in var.items : k => v if v.enabled }
+  size    = 1.5
+  big     = 1.5e3
+  file    = "main.tf"
+  text    = "acme.example ${var.a} done"
+  doc     = <<EOT
+acme.example ${var.a} here
+EOT
+  # acme_thing.example in a comment
+  lifecycle {
+    ignore_changes = [tags, name]
+  }
+  list = [tags]
+}

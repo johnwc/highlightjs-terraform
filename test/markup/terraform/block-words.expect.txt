@@ -1,0 +1,9 @@
+<span class="hljs-attr">module</span>   = <span class="hljs-string">&quot;x&quot;</span>
+<span class="hljs-attr">data</span>     = <span class="hljs-number">1</span>
+<span class="hljs-attr">resource</span> = <span class="hljs-literal">true</span>
+<span class="hljs-attr">variable</span> = <span class="hljs-literal">null</span>
+<span class="hljs-attr">kind</span>     = <span class="hljs-variable">resource</span>
+<span class="hljs-attr">inputs</span> = {
+  <span class="hljs-attr">module</span> = <span class="hljs-string">&quot;example&quot;</span>
+  <span class="hljs-attr">output</span>: <span class="hljs-string">&quot;acme&quot;</span>
+}

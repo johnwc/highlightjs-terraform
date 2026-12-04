@@ -1,0 +1,20 @@
+<span class="hljs-keyword">resource</span> <span class="hljs-string">&quot;acme_thing&quot;</span> <span class="hljs-string">&quot;example&quot;</span> {
+  <span class="hljs-attr">tags</span> = {
+    <span class="hljs-attr">&quot;quoted-key&quot;</span> = <span class="hljs-string">&quot;a&quot;</span>
+    <span class="hljs-attr">&quot;colon-key&quot;</span>: <span class="hljs-string">&quot;b&quot;</span>
+    <span class="hljs-attr">plain_key</span>    = <span class="hljs-string">&quot;c&quot;</span>
+    (<span class="hljs-variable">var.key</span>)    = <span class="hljs-string">&quot;d&quot;</span>
+    <span class="hljs-attr">&quot;<span class="hljs-subst">${<span class="hljs-variable">var.prefix</span>}</span>-key&quot;</span> = <span class="hljs-number">1</span>
+    <span class="hljs-attr">&quot;escaped <span class="hljs-char escape_">\&quot;</span>key<span class="hljs-char escape_">\&quot;</span>&quot;</span> = <span class="hljs-number">2</span>
+    <span class="hljs-attr">&quot;nested&quot;</span> = {
+      <span class="hljs-attr">&quot;inner&quot;</span>: { <span class="hljs-attr">&quot;deep&quot;</span> = <span class="hljs-string">&quot;value&quot;</span> }
+    }
+  }
+  <span class="hljs-attr">inline</span> = { <span class="hljs-attr">&quot;a&quot;</span> = <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-attr">&quot;c&quot;</span>: <span class="hljs-string">&quot;d&quot;</span> }
+  <span class="hljs-attr">same</span>   = { <span class="hljs-attr">&quot;x&quot;</span> = <span class="hljs-string">&quot;y&quot;</span> == <span class="hljs-string">&quot;z&quot;</span> ? <span class="hljs-string">&quot;p&quot;</span> : <span class="hljs-string">&quot;q&quot;</span> }
+  <span class="hljs-attr">pick</span>   = { <span class="hljs-attr">k</span> = <span class="hljs-variable">var.on</span> ? <span class="hljs-string">&quot;left&quot;</span> : <span class="hljs-string">&quot;right&quot;</span> }
+  <span class="hljs-attr">by_key</span> = { <span class="hljs-keyword">for</span> <span class="hljs-variable">k</span>, <span class="hljs-variable">v</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">var.items</span> : <span class="hljs-string">&quot;<span class="hljs-subst">${<span class="hljs-variable">k</span>}</span>-x&quot;</span> =&gt; <span class="hljs-variable">v.id</span> }
+  <span class="hljs-attr">lookup</span> = { <span class="hljs-keyword">for</span> <span class="hljs-variable">k</span>, <span class="hljs-variable">v</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">var.items</span> : <span class="hljs-variable">k</span> =&gt; <span class="hljs-string">&quot;v&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-variable">k</span> == <span class="hljs-string">&quot;a&quot;</span> }
+  <span class="hljs-attr">values</span> = [<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>]
+  <span class="hljs-attr">check</span>  = <span class="hljs-string">&quot;a&quot;</span> == <span class="hljs-variable">var.b</span>
+}

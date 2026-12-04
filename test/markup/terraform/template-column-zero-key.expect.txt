@@ -1,0 +1,5 @@
+<span class="hljs-attr">s</span> = <span class="hljs-string">&quot;<span class="hljs-subst">${<span class="hljs-built_in">jsonencode</span>({
+<span class="hljs-attr">a</span> = <span class="hljs-number">1</span>
+  <span class="hljs-attr">b</span> = <span class="hljs-number">2</span>
+})}</span>&quot;</span>
+<span class="hljs-attr">after</span> = <span class="hljs-string">&quot;acme&quot;</span>

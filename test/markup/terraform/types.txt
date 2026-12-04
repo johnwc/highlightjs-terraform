@@ -1,0 +1,13 @@
+variable "settings" {
+  type = object({
+    name    = string
+    size    = number
+    enabled = bool
+    extra   = any
+    zones   = list(string)
+    ports   = set(number)
+    labels  = map(string)
+    pair    = tuple([string, number])
+    note    = optional(string, "none")
+  })
+}

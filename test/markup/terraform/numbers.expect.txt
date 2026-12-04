@@ -1,0 +1,6 @@
+<span class="hljs-attr">count</span>    = <span class="hljs-number">3</span>
+<span class="hljs-attr">ratio</span>    = <span class="hljs-number">0.75</span>
+<span class="hljs-attr">big</span>      = <span class="hljs-number">1e6</span>
+<span class="hljs-attr">small</span>    = <span class="hljs-number">2.5E-3</span>
+<span class="hljs-attr">positive</span> = <span class="hljs-number">1e+10</span>
+<span class="hljs-attr">name</span>     = <span class="hljs-string">&quot;instance2&quot;</span>

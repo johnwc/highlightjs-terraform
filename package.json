@@ -1,20 +1,37 @@
 {
   "name": "highlightjs-terraform",
-  "version": "1.0.6",
-  "description": "highlight.js syntax definition for Ethereum's terraform language",
-  "main": "terraform.js",
-  "scripts": {
-    "test": "jasmine"
+  "version": "2.0.0",
+  "description": "highlight.js syntax definition for Terraform and HCL",
+  "type": "module",
+  "main": "./src/languages/terraform.js",
+  "types": "./src/languages/terraform.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/languages/terraform.d.ts",
+      "default": "./src/languages/terraform.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "terraform.js"
+    "src/languages",
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/write-generated.mjs",
+    "check:generated": "node scripts/check-generated.mjs",
+    "test": "vitest run --update=none",
+    "test:update": "vitest run --update",
+    "build:cdn": "node scripts/build-cdn.mjs"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/highlightjs/highlightjs-terraform.git"
+    "url": "git+https://github.com/johnwc/highlightjs-terraform.git"
   },
   "keywords": [
     "terraform",
+    "hcl",
     "highlight.js",
     "highlightjs",
     "syntax"
@@ -22,11 +39,20 @@
   "author": "WinOpsDBA",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/WinOpsDBA/highlightjs-terraform/issues"
+    "url": "https://github.com/johnwc/highlightjs-terraform/issues"
   },
-  "homepage": "https://github.com/highlightjs/highlightjs-terraform#readme",
+  "homepage": "https://github.com/johnwc/highlightjs-terraform#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "highlight.js": "^11.0.0"
+  },
   "devDependencies": {
-    "highlight.js": "^9.15.6",
-    "jasmine": "^3.3.1"
+    "@highlightjs/cdn-assets": "^11.12.0",
+    "@types/node": "^22.20.7",
+    "highlight.js": "^11.12.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   }
 }

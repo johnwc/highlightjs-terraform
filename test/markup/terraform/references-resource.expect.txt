@@ -1,0 +1,10 @@
+<span class="hljs-keyword">resource</span> <span class="hljs-string">&quot;acme_thing&quot;</span> <span class="hljs-string">&quot;example&quot;</span> {
+  <span class="hljs-attr">ami</span>        = <span class="hljs-variable">acme_image.base.id</span>
+  <span class="hljs-attr">first</span>      = <span class="hljs-variable">acme_image.base</span>[<span class="hljs-number">0</span>]<span class="hljs-variable">.id</span>
+  <span class="hljs-attr">by_key</span>     = <span class="hljs-variable">acme_image.base</span>[<span class="hljs-string">&quot;a&quot;</span>]<span class="hljs-variable">.id</span>
+  <span class="hljs-attr">all</span>        = <span class="hljs-variable">acme_image.base</span>[*]<span class="hljs-variable">.id</span>
+  <span class="hljs-attr">each_name</span>  = <span class="hljs-variable">acme_image.base</span>[<span class="hljs-variable">each.key</span>]<span class="hljs-variable">.name</span>
+  <span class="hljs-attr">provider</span>   = <span class="hljs-variable">acme.west</span>
+  <span class="hljs-attr">depends_on</span> = [<span class="hljs-variable">acme_image.base</span>, <span class="hljs-variable">module.network</span>]
+  <span class="hljs-attr">pair</span>       = [<span class="hljs-variable">acme_image.base.id</span>, <span class="hljs-variable">acme-thing.example-one.arn</span>]
+}
