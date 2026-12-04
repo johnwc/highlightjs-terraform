@@ -93,9 +93,11 @@ npm test
 
 1. Set the new version in `package.json`, add a `CHANGELOG.md` entry, run `npm install` to update the lockfile, run `npm run build` and `npm run build:cdn`, and commit.
 2. Merge the commit to `master`.
-3. Push a tag named `v` plus the version on that commit, for example `v2.0.0`.
+3. Start the release in one of two ways:
+    - Run the Release workflow on `master` from the Actions tab ("Run workflow"). It creates the tag `v` plus the version from `package.json`, for example `v2.0.0`.
+    - Or push that tag yourself on the merged commit.
 
-The release workflow fails when the tagged commit is not on `master`. It checks that the tag matches `package.json`, checks the generated files, tests, checks that the committed `dist` files match a fresh CDN build, and creates a GitHub Release with the generated files attached. A tag with a hyphen, such as `v2.1.0-rc.1`, is marked as a pre-release. It does not publish to npm.
+The "Run workflow" button appears only once the workflow file is on `master`. The release workflow fails when a manual run is not started from the `master` branch, when the commit is not on `master`, when a pushed tag does not match `package.json`, and when a manual run finds the tag already exists. It checks the generated files, tests, checks that the committed `dist` files match a fresh CDN build, and creates a GitHub Release with the generated files attached. A version with a hyphen, such as `2.1.0-rc.1`, is marked as a pre-release. It does not publish to npm. Only one release runs at a time and GitHub keeps only one waiting, so if a waiting release run is cancelled, run it again.
 
 ## Credits
 
