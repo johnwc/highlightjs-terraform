@@ -20,13 +20,13 @@ This is a third-party language package. It is not bundled with highlight.js, so 
 
 ## Install
 
-This package is not on the npm registry. Install it from a git tag:
+This package is not on the npm registry. Install the package file attached to a release:
 
 ```bash
-npm install highlight.js github:johnwc/highlightjs-terraform#v2.0.0
+npm install highlight.js https://github.com/johnwc/highlightjs-terraform/releases/download/v2.0.1/highlightjs-terraform-2.0.1.tgz
 ```
 
-It needs Node 20 or later. The built files are committed, so a git install works without a build step.
+It needs Node 20 or later.
 
 ## Usage in Node.js and bundlers
 
@@ -48,7 +48,7 @@ Load highlight.js first, then `dist/terraform.min.js`. The file registers the la
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/default.min.css">
 <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/highlight.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/johnwc/highlightjs-terraform@v2.0.0/dist/terraform.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/johnwc/highlightjs-terraform@v2.0.1/dist/terraform.min.js"></script>
 <script>hljs.highlightAll();</script>
 ```
 
@@ -63,7 +63,7 @@ As an ES module:
 ```html
 <script type="module">
   import hljs from "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/es/highlight.min.js";
-  import terraform from "https://cdn.jsdelivr.net/gh/johnwc/highlightjs-terraform@v2.0.0/dist/terraform.es.min.js";
+  import terraform from "https://cdn.jsdelivr.net/gh/johnwc/highlightjs-terraform@v2.0.1/dist/terraform.es.min.js";
 
   hljs.registerLanguage("terraform", terraform);
   hljs.highlightAll();
@@ -94,10 +94,10 @@ npm test
 1. Set the new version in `package.json`, add a `CHANGELOG.md` entry, run `npm install` to update the lockfile, run `npm run build` and `npm run build:cdn`, and commit.
 2. Merge the commit to `master`.
 3. Start the release in one of two ways:
-    - Run the Release workflow on `master` from the Actions tab ("Run workflow"). It creates the tag `v` plus the version from `package.json`, for example `v2.0.0`.
+    - Run the Release workflow on `master` from the Actions tab ("Run workflow"). It creates the tag `v` plus the version from `package.json`, for example `v2.0.1`.
     - Or push that tag yourself on the merged commit.
 
-The "Run workflow" button appears only once the workflow file is on `master`. The release workflow fails when a manual run is not started from the `master` branch, when the commit is not on `master`, when a pushed tag does not match `package.json`, and when a manual run finds the tag already exists. It checks the generated files, tests, checks that the committed `dist` files match a fresh CDN build, and creates a GitHub Release with the generated files attached. A version with a hyphen, such as `2.1.0-rc.1`, is marked as a pre-release. It does not publish to npm. Only one release runs at a time and GitHub keeps only one waiting, so if a waiting release run is cancelled, run it again.
+The "Run workflow" button appears only once the workflow file is on `master`. The release workflow fails when a manual run is not started from the `master` branch, when the commit is not on `master`, when a pushed tag does not match `package.json`, and when a manual run finds the tag already exists. It checks the generated files, tests, checks that the committed `dist` files match a fresh CDN build, and creates a GitHub Release with the npm package and the generated files attached. A version with a hyphen, such as `2.1.0-rc.1`, is marked as a pre-release. It does not publish to npm. Only one release runs at a time and GitHub keeps only one waiting, so if a waiting release run is cancelled, run it again.
 
 ## Credits
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Each release now has the npm package attached as `highlightjs-terraform-<version>.tgz`. Install that file: its bytes never change, while GitHub's automatic source archives can be compressed differently later and then fail a lockfile's integrity check.
+
 ## 2.0.0
 
 ### Breaking changes
