@@ -73,6 +73,8 @@ jobs:
       - run: npm run build:cdn
       - name: Check the committed dist files match the CDN build
         run: git diff --exit-code -- dist
+      - name: Pack the npm package
+        run: npm pack
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -95,6 +97,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "$TAG" \
             --generate-notes \
+            "highlightjs-terraform-${TAG#v}.tgz" \
             src/languages/terraform.js \
             src/languages/terraform.d.ts \
             dist/terraform.min.js \
